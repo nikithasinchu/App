@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Flashcard Study Suite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>⚡ Smart Study Suite</h1>
+        
+        <!-- Live Dashboard Analytics Grid -->
+        <div class="dashboard-grid">
+            <div class="stat-card blue-accent">
+                <h3>Progress</h3>
+                <p id="progress-text">0 / 0</p>
+            </div>
+            <div class="stat-card green-accent">
+                <h3>Correct</h3>
+                <p id="score-text">0</p>
+            </div>
+            <div class="stat-card red-accent">
+                <h3>Incorrect</h3>
+                <p id="incorrect-text">0</p>
+            </div>
+        </div>
+
+        <!-- Main Dynamic Play Area -->
+        <div id="play-zone">
+            <!-- 3D Flashcard Component -->
+            <div class="flashcard-wrapper" id="card-wrapper">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <span class="badge">Question</span>
+                        <p id="question-text">Loading...</p>
+                        <small>✨ Click card to flip and reveal answer</small>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="badge back-badge">Answer</span>
+                        <p id="answer-text">Loading...</p>
+                        <small>✨ Click card to view question again</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Assessment Controls -->
+            <div class="controls" id="control-panel">
+                <button id="wrong-btn" class="action-btn btn-wrong">❌ Incorrect</button>
+                <button id="right-btn" class="action-btn btn-right">✅ Correct</button>
+            </div>
+        </div>
+
+        <!-- End of Round Celebration Screen (Hidden by default) -->
+        <div id="completion-screen" class="completion-card hidden">
+            <h2>🎉 Deck Completed!</h2>
+            <p>Excellent effort! You went through the active study pool. Here is how you performed:</p>
+            <div class="results-breakdown">
+                <div class="result-box score-good">
+                    <span id="final-correct">0</span> Correct
+                </div>
+                <div class="result-box score-bad">
+                    <span id="final-incorrect">0</span> Flagged Incorrectly
+                </div>
+            </div>
+            <button id="restart-btn" class="restart-btn">🔄 Restart Deck Practice</button>
+        </div>
+
+        <!-- Dynamic Double Column Workspace Layout Section -->
+        <div class="workspace-grid">
+            <!-- Left Side: Interactive Deck Input Creator Form -->
+            <form id="card-form">
+                <h3>🛠️ Add Card to Deck</h3>
+                <div class="input-container">
+                    <label for="new-question">Question Description</label>
+                    <input type="text" id="new-question" placeholder="e.g., What is the capital of Japan?" required>
+                </div>
+                <div class="input-container">
+                    <label for="new-answer">Correct Answer</label>
+                    <input type="text" id="new-answer" placeholder="e.g., Tokyo" required>
+                </div>
+                <button type="submit" class="submit-btn">📥 Inject to Deck List</button>
+            </form>
+
+            <!-- Right Side: Flagged Incorrect History Display Container -->
+            <div class="panel-box review-box">
+                <h3>⚠️ Incorrect Review Flag Box</h3>
+                <ul id="incorrect-list" class="styled-list"></ul>
+            </div>
+        </div>
+
+        <!-- Total Deck Database Management Logs Table -->
+        <div class="panel-box full-width-box">
+            <h3>🗂️ Active Deck Manager History</h3>
+            <ul id="history-list" class="styled-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
